@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRI - Legendary Roofing Inc | Built Right. Hecho Bien.</title>
+  <meta name="description" content="Reliable roof repairs in Colorado Springs. Honest work, fast response, and quality you can trust.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#2C4F3B',
+            gold: '#b6862c',
+            goldHover: '#9a7225',
+            offwhite: '#f8f5f0',
+            darktext: '#111111',
+          },
+          fontFamily: {
+            heading: ['"Segoe UI"', 'system-ui', 'sans-serif'],
+            body: ['"Segoe UI"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Roofline SVG graphic */
+    .roofline-graphic {
+      position: relative;
+    }
+    .roofline-graphic::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 30px;
+      background: none;
+      border-left: 60px solid transparent;
+      border-right: 60px solid transparent;
+      border-bottom: 30px solid #b6862c;
+      opacity: 0.9;
+    }
+
+    /* Service card hover effect */
+    .service-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: #b6862c;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Button hover transitions */
+    .btn-gold {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-gold:hover {
+      background-color: #9a7225;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover {
+      background-color: rgba(255,255,255,0.1);
+      transform: translateY(-1px);
+    }
+
+    /* Step circle animation */
+    .step-circle {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .step-circle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 20px rgba(44, 79, 59, 0.25);
+    }
+
+    /* Form input focus */
+    .form-input:focus {
+      outline: none;
+      border-color: #2C4F3B;
+      box-shadow: 0 0 0 3px rgba(44, 79, 59, 0.15);
+    }
+
+    /* Mobile nav */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .mobile-menu.open {
+      max-height: 400px;
+    }
+
+    /* Header shadow on scroll */
+    .header-scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    /* Subtle fade-in */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    /* Gold underline accent */
+    .gold-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .gold-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #b6862c;
+      border-radius: 2px;
+    }
+    .gold-underline-center::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body class="bg-offwhite text-darktext font-body">
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="header" class="bg-white sticky top-0 z-50 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between py-4">
+        <!-- Logo Area -->
+        <a href="#" class="flex flex-col items-start">
+          <div class="roofline-graphic pl-1 pt-8">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-darktext leading-none">LRI</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-darktext tracking-wide mt-0.5">Legendary Roofing Inc</span>
+          <span class="text-xs font-medium text-forest mt-0.5 italic">Built Right. Hecho Bien.</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm font-medium text-darktext hover:text-forest transition-colors">Services</a>
+          <a href="#how-it-works" class="text-sm font-medium text-darktext hover:text-forest transition-colors">How It Works</a>
+          <a href="#contact" class="text-sm font-medium text-darktext hover:text-forest transition-colors">Contact</a>
+          <a href="tel:7197597422" class="btn-gold inline-flex items-center gap-2 bg-gold text-darktext font-semibold text-sm px-5 py-2.5 rounded">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (719) 759-7422
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 text-darktext" aria-label="Open menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobileMenu" class="mobile-menu md:hidden">
+        <div class="pb-4 flex flex-col gap-3 border-t border-gray-100 pt-4">
+          <a href="#services" class="text-sm font-medium text-darktext hover:text-forest py-2 mobile-link">Services</a>
+          <a href="#how-it-works" class="text-sm font-medium text-darktext hover:text-forest py-2 mobile-link">How It Works</a>
+          <a href="#contact" class="text-sm font-medium text-darktext hover:text-forest py-2 mobile-link">Contact</a>
+          <a href="tel:7197597422" class="btn-gold inline-flex items-center justify-center gap-2 bg-gold text-darktext font-semibold text-sm px-5 py-2.5 rounded mt-1">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            (719) 759-7422
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== SECTION 1: HERO ===================== -->
+  <section class="bg-forest text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 md:py-36">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+          Reliable Roof Repairs.<br>Done Right.
+        </h1>
+        <p class="mt-5 sm:mt-6 text-base sm:text-lg text-white/80 leading-relaxed max-w-xl">
+          Serving Colorado Springs with honest work, fast response, and quality you can trust.
+        </p>
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-4">
+          <a href="#contact" class="btn-gold bg-gold text-darktext font-bold text-sm sm:text-base px-7 py-3.5 rounded text-center inline-flex items-center justify-center gap-2">
+            <i data-lucide="wrench" class="w-5 h-5"></i>
+            Request Service
+          </a>
+          <a href="tel:7197597422" class="btn-outline border-2 border-white text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded text-center inline-flex items-center justify-center gap-2">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2: SERVICES ===================== -->
+  <section id="services" class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-forest gold-underline gold-underline-center">Our Services</h2>
+        <p class="mt-5 text-darktext/60 text-sm sm:text-base max-w-lg mx-auto">Quality roofing solutions for Colorado Springs homeowners and businesses.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- Service Card 1 -->
+        <div class="service-card bg-offwhite rounded-xl p-6 sm:p-7 shadow-sm">
+          <div class="w-12 h-12 bg-forest/10 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="home" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Roof Repairs</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">Shingle replacement, flashing fixes, and structural repairs to restore your roof's integrity and protect your home.</p>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="service-card bg-offwhite rounded-xl p-6 sm:p-7 shadow-sm">
+          <div class="w-12 h-12 bg-forest/10 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="droplets" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Leak Detection & Fixes</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">We find the source of leaks and seal them right — no guesswork, no callbacks, just lasting results.</p>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="service-card bg-offwhite rounded-xl p-6 sm:p-7 shadow-sm">
+          <div class="w-12 h-12 bg-forest/10 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="shield-alert" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Emergency Tarping</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">Fast storm and hail response. We secure your roof immediately to prevent further damage until permanent repairs are made.</p>
+        </div>
+
+        <!-- Service Card 4 -->
+        <div class="service-card bg-offwhite rounded-xl p-6 sm:p-7 shadow-sm">
+          <div class="w-12 h-12 bg-forest/10 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="align-justify" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Gutter Repair & Installation</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">Keep water flowing away from your home. We repair, replace, and install gutters and downspouts for proper drainage.</p>
+        </div>
+
+        <!-- Service Card 5 -->
+        <div class="service-card bg-offwhite rounded-xl p-6 sm:p-7 shadow-sm sm:col-span-2 lg:col-span-1">
+          <div class="w-12 h-12 bg-forest/10 rounded-lg flex items-center justify-center mb-4">
+            <i data-lucide="hammer" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Small Exterior Repairs</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">Fascia, soffit, and minor siding repairs. We handle the details that keep your home looking sharp and weather-tight.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3: HOW IT WORKS ===================== -->
+  <section id="how-it-works" class="bg-offwhite">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-forest gold-underline gold-underline-center">How It Works</h2>
+        <p class="mt-5 text-darktext/60 text-sm sm:text-base max-w-lg mx-auto">Simple, straightforward process from start to finish.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 max-w-4xl mx-auto">
+
+        <!-- Step 1 -->
+        <div class="flex flex-col items-center text-center">
+          <div class="step-circle w-20 h-20 rounded-full bg-forest flex items-center justify-center mb-5 shadow-md">
+            <span class="text-3xl font-extrabold text-white">1</span>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Request Service</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">Fill out our contact form or give us a call. Tell us what you need — we'll take it from there.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex flex-col items-center text-center">
+          <div class="step-circle w-20 h-20 rounded-full bg-forest flex items-center justify-center mb-5 shadow-md">
+            <span class="text-3xl font-extrabold text-white">2</span>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Get Estimate</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">We inspect the work, provide an honest assessment, and give you a clear, written estimate before anything starts.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex flex-col items-center text-center">
+          <div class="step-circle w-20 h-20 rounded-full bg-forest flex items-center justify-center mb-5 shadow-md">
+            <span class="text-3xl font-extrabold text-white">3</span>
+          </div>
+          <h3 class="text-lg font-bold text-darktext mb-2">Job Completed</h3>
+          <p class="text-sm text-darktext/60 leading-relaxed">We do the work right, on schedule, and make sure you're satisfied before we call it done.</p>
+        </div>
+
+      </div>
+
+      <!-- Connector line for desktop -->
+      <div class="hidden md:flex justify-center mt-[-140px] mb-[100px] max-w-4xl mx-auto px-20">
+        <div class="w-full h-0.5 bg-gold/30 relative">
+          <div class="absolute left-0 top-0 h-full w-1/2 bg-gold/60"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 4: CONTACT FORM ===================== -->
+  <section id="contact" class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-12 sm:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-forest gold-underline gold-underline-center">Request Service</h2>
+        <p class="mt-5 text-darktext/60 text-sm sm:text-base max-w-lg mx-auto">Send us your info and we'll get back to you promptly.</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <form id="contactForm" class="space-y-5 sm:space-y-6">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-darktext mb-1.5">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              placeholder="Your full name"
+              class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 bg-offwhite text-darktext text-sm placeholder-darktext/30 transition-all"
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-darktext mb-1.5">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="(555) 555-5555"
+                class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 bg-offwhite text-darktext text-sm placeholder-darktext/30 transition-all"
+              >
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-semibold text-darktext mb-1.5">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="you@example.com"
+                class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 bg-offwhite text-darktext text-sm placeholder-darktext/30 transition-all"
+              >
+            </div>
+          </div>
+
+          <div>
+            <label for="description" class="block text-sm font-semibold text-darktext mb-1.5">Job Description</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="5"
+              required
+              placeholder="Describe the work you need done..."
+              class="form-input w-full px-4 py-3 rounded-lg border border-gray-200 bg-offwhite text-darktext text-sm placeholder-darktext/30 transition-all resize-vertical"
+            ></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="btn-gold w-full sm:w-auto bg-gold text-darktext font-bold text-base px-10 py-3.5 rounded inline-flex items-center justify-center gap-2"
+            >
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Send Request
+            </button>
+          </div>
+
+          <!-- Success message (hidden by default) -->
+          <div id="formSuccess" class="hidden bg-forest/5 border border-forest/20 rounded-lg p-4 mt-4">
+            <div class="flex items-center gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-forest"></i>
+              <p class="text-sm font-medium text-forest">Thank you! We've received your request and will be in touch soon.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 5: BUSINESS INFO ===================== -->
+  <section class="bg-offwhite">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-forest gold-underline gold-underline-center">Get In Touch</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-forest/10 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="phone" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-sm font-bold text-forest mb-1">Phone</h3>
+          <a href="tel:7197597422" class="text-base font-semibold text-darktext hover:text-gold transition-colors">(719) 759-7422</a>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-forest/10 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="mail" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-sm font-bold text-forest mb-1">Email</h3>
+          <a href="mailto:legendaryroofinginc@gmail.com" class="text-base font-semibold text-darktext hover:text-gold transition-colors break-all">legendaryroofinginc@gmail.com</a>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-forest/10 rounded-full flex items-center justify-center mb-4">
+            <i data-lucide="map-pin" class="w-6 h-6 text-forest"></i>
+          </div>
+          <h3 class="text-sm font-bold text-forest mb-1">Location</h3>
+          <p class="text-base font-semibold text-darktext">Colorado Springs, CO</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 6: LEGAL / DISCLOSURE ===================== -->
+  <section class="bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h3 class="text-sm font-bold text-forest mb-4">Disclosures & Legal</h3>
+
+        <p class="text-xs text-darktext/50 leading-relaxed">
+          Prices shown are estimates based on typical repair conditions. Final pricing is confirmed after inspection. Any additional costs will be discussed and approved before work begins.
+        </p>
+        <p class="text-xs text-darktext/50 leading-relaxed">
+          All work is performed under a written agreement. Final scope and pricing are provided before work begins.
+        </p>
+        <p class="text-xs text-darktext/50 leading-relaxed">
+          We collect contact information only to respond to your request. We do not sell your data.
+        </p>
+        <p class="text-xs text-darktext/50 leading-relaxed">
+          Services may be performed through licensed contractors when required.
+        </p>
+        <p class="text-xs text-darktext/50 leading-relaxed">
+          © 2026 Legendary Roofing Inc. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-forest text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <p class="text-lg font-extrabold tracking-tight">LRI — Legendary Roofing Inc</p>
+          <p class="text-sm text-white/60 mt-1 italic">Built Right. Hecho Bien.</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#services" class="text-sm text-white/70 hover:text-gold transition-colors">Services</a>
+          <a href="#how-it-works" class="text-sm text-white/70 hover:text-gold transition-colors">How It Works</a>
+          <a href="#contact" class="text-sm text-white/70 hover:text-gold transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Header shadow on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        header.classList.add('header-scrolled');
+      } else {
+        header.classList.remove('header-scrolled');
+      }
+    });
+
+    // Contact form handling
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Simple validation
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      if (!name || !phone || !email || !description) {
+        return;
+      }
+
+      // Show success message
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+
+      // Re-initialize icons after DOM change
+      lucide.createIcons();
+
+      // Hide success message after 6 seconds
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 6000);
+    });
+  </script>
+
+</body>
+</html>
